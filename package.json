@@ -1,0 +1,24 @@
+{
+  "name": "bridgebee-platform",
+  "private": true,
+  "version": "1.0.0",
+  "description": "BridgeBee — Training & Placement Services (Bengaluru). Full-stack Next.js + Express + MongoDB platform.",
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "build:shared": "npm --workspace=@bridgebee/shared run build",
+    "build:api": "npm --workspace=@bridgebee/api run build",
+    "build:web": "npm --workspace=@bridgebee/web run build",
+    "build": "npm run build:shared && npm run build:api && npm run build:web",
+    "dev:api": "npm --workspace=@bridgebee/api run dev",
+    "dev:web": "npm --workspace=@bridgebee/web run dev",
+    "seed": "npm run build:shared && npm --workspace=@bridgebee/api run seed",
+    "typecheck": "npm run build:shared && npm --workspace=@bridgebee/api run typecheck && npm --workspace=@bridgebee/web run typecheck"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

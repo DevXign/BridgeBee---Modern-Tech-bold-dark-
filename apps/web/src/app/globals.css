@@ -1,0 +1,155 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-surface-light text-zinc-950 font-sans antialiased transition-colors duration-200 dark:bg-obsidian dark:text-zinc-50;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-[-0.03em];
+  }
+
+  ::selection {
+    @apply bg-cyan-400 text-zinc-950;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-cyan-500;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10;
+  }
+
+  /* Precision hairline panel — replaces generic puffy floating cards */
+  .card-tech {
+    @apply rounded-sm border border-line-light bg-surface-lightElevated transition-colors duration-150 dark:border-line-dark dark:bg-surface-dark;
+  }
+
+  .card-tech-interactive {
+    @apply card-tech hover:border-zinc-950 dark:hover:border-cyan-400/70 dark:hover:bg-surface-darkElevated;
+  }
+
+  /* High-contrast brutalist-clean primary button (no purple-to-cyan cliché gradient) */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-zinc-950 bg-zinc-950 px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-white transition-all duration-150 hover:bg-violet-600 hover:border-violet-600 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 dark:border-white dark:bg-white dark:text-obsidian dark:hover:border-cyan-accent dark:hover:bg-cyan-accent dark:hover:text-obsidian;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-zinc-300 bg-transparent px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-zinc-900 transition-colors duration-150 hover:border-zinc-950 hover:bg-zinc-950 hover:text-white dark:border-zinc-700 dark:text-zinc-100 dark:hover:border-white dark:hover:bg-white dark:hover:text-obsidian;
+  }
+
+  .btn-electric {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-violet-600 bg-violet-600 px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors duration-150 hover:border-cyan-accent hover:bg-cyan-accent hover:text-obsidian;
+  }
+
+  /* Micro section index label */
+  .code-pill {
+    @apply inline-flex items-center gap-2 border-l-2 border-violet-600 pl-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-700 dark:border-cyan-accent dark:text-zinc-300;
+  }
+
+  .input-field {
+    @apply w-full rounded-sm border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-950 focus:outline-none focus:ring-0 dark:border-zinc-800 dark:bg-obsidian dark:text-zinc-100 dark:placeholder:text-zinc-600 dark:focus:border-cyan-accent;
+  }
+
+  .label-field {
+    @apply mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-600 dark:text-zinc-400;
+  }
+}
+
+/* Subtle tactile film grain overlay — makes dark obsidian feel crafted, not flat */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+.marquee-paused:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes sheen {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.beam-border {
+  position: relative;
+}
+
+.beam-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(124, 58, 237, 0.75) 35%,
+    rgba(0, 229, 255, 0.85) 55%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: sheen 5s linear infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.mesh-hero-dark {
+  background:
+    radial-gradient(65% 55% at 72% 38%, rgba(0, 229, 255, 0.16), transparent 65%),
+    radial-gradient(50% 50% at 32% 20%, rgba(124, 58, 237, 0.24), transparent 65%),
+    #050507;
+}
+
+.mesh-hero-light {
+  background:
+    radial-gradient(60% 50% at 75% 30%, rgba(0, 229, 255, 0.16), transparent 65%),
+    radial-gradient(50% 50% at 25% 18%, rgba(124, 58, 237, 0.14), transparent 65%),
+    #f4f4f1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-blink,
+  .beam-border::before {
+    animation: none !important;
+  }
+}
